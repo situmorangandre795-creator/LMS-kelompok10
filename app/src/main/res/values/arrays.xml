@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="materi_types">
+        <item>PDF</item>
+        <item>Word</item>
+        <item>PowerPoint</item>
+        <item>Gambar</item>
+        <item>Modul</item>
+        <item>Tugas Baru</item>
+    </string-array>
+</resources>

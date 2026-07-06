@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animation-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:duration="3000">
+        <shape>
+            <gradient
+                android:startColor="#1E3C72"
+                android:endColor="#2A5298"
+                android:angle="0"/>
+        </shape>
+    </item>
+    <item android:duration="3000">
+        <shape>
+            <gradient
+                android:startColor="#2A5298"
+                android:endColor="#1E3C72"
+                android:angle="45"/>
+        </shape>
+    </item>
+    <item android:duration="3000">
+        <shape>
+            <gradient
+                android:startColor="#1E3C72"
+                android:endColor="#3A7BD5"
+                android:angle="90"/>
+        </shape>
+    </item>
+</animation-list>

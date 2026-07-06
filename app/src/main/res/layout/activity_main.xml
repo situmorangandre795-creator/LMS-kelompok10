@@ -1,0 +1,934 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- [POIN 1: ROOT LAYOUT & TEMA WARNA DASAR] -->
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#E1F5FE"
+    tools:context=".MainActivity">
+
+    <!-- [POIN 2: APP BAR & ANIMASI COLLAPSING HEADER] -->
+    <com.google.android.material.appbar.AppBarLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:elevation="0dp"
+        android:background="#E1F5FE">
+
+        <com.google.android.material.appbar.CollapsingToolbarLayout
+            android:layout_width="match_parent"
+            android:layout_height="180dp"
+            app:layout_scrollFlags="scroll|exitUntilCollapsed"
+            app:contentScrim="#1E3C72"
+            android:background="#E1F5FE">
+
+            <!-- [POIN 3: BACKGROUND GRADIENT & EFEK AIR JATUH] -->
+            <RelativeLayout
+                android:id="@+id/headerBackground"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@drawable/header_gradient"
+                app:layout_collapseMode="parallax">
+
+                <com.andre.projectlearningmanegamentsytembykelompok10.ParticleView
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:alpha="0.2" />
+            </RelativeLayout>
+
+            <!-- [POIN 4: TOOLBAR STICKY (IDENTITAS & PENCARIAN)] -->
+            <androidx.appcompat.widget.Toolbar
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:layout_collapseMode="pin"
+                app:contentInsetStart="0dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingTop="32dp"
+                    android:paddingBottom="12dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingHorizontal="24dp">
+
+                        <com.google.android.material.card.MaterialCardView
+                            android:id="@+id/ivHeaderProfile"
+                            android:layout_width="48dp"
+                            android:layout_height="48dp"
+                            app:cardCornerRadius="24dp"
+                            app:cardElevation="0dp"
+                            app:cardBackgroundColor="#33FFFFFF"
+                            android:clickable="true"
+                            android:focusable="true">
+                            <ImageView
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:src="@drawable/ic_profile"
+                                android:padding="10dp"
+                                app:tint="#FFFFFF"
+                                android:contentDescription="@null" />
+                        </com.google.android.material.card.MaterialCardView>
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="16dp"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:id="@+id/tvGreeting"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Good Morning,"
+                                android:textColor="#B3FFFFFF"
+                                android:textSize="12sp"
+                                android:letterSpacing="0.05" />
+
+                            <LinearLayout
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:gravity="center_vertical"
+                                android:orientation="horizontal">
+
+                                <TextView
+                                    android:id="@+id/tvWelcome"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="Master Name"
+                                    android:textColor="#FFFFFF"
+                                    android:textSize="18sp"
+                                    android:textStyle="bold" />
+                            </LinearLayout>
+                        </LinearLayout>
+
+                        <!-- Points / Level Indicator -->
+                        <com.google.android.material.card.MaterialCardView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            app:cardCornerRadius="12dp"
+                            app:cardElevation="0dp"
+                            app:cardBackgroundColor="#33FFFFFF">
+                            <LinearLayout
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:paddingHorizontal="10dp"
+                                android:paddingVertical="4dp"
+                                android:gravity="center_vertical">
+                                <ImageView
+                                    android:layout_width="12dp"
+                                    android:layout_height="12dp"
+                                    android:src="@android:drawable/ic_menu_myplaces"
+                                    app:tint="#FFFFFF"
+                                    android:contentDescription="@null" />
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="LV. 5"
+                                    android:textColor="#FFFFFF"
+                                    android:textSize="10sp"
+                                    android:textStyle="bold"
+                                    android:layout_marginStart="4dp"/>
+                            </LinearLayout>
+                        </com.google.android.material.card.MaterialCardView>
+                    </LinearLayout>
+
+                    <com.google.android.material.card.MaterialCardView
+                        android:id="@+id/cardSearch"
+                        android:layout_width="match_parent"
+                        android:layout_height="50dp"
+                        android:layout_marginHorizontal="24dp"
+                        android:layout_marginTop="12dp"
+                        app:cardCornerRadius="25dp"
+                        app:cardElevation="0dp"
+                        app:cardBackgroundColor="#33FFFFFF">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:orientation="horizontal"
+                            android:gravity="center_vertical"
+                            android:paddingHorizontal="20dp">
+
+                            <ImageView
+                                android:layout_width="22dp"
+                                android:layout_height="22dp"
+                                android:src="@android:drawable/ic_menu_search"
+                                app:tint="#FFFFFF"
+                                android:contentDescription="@null" />
+
+                            <EditText
+                                android:id="@+id/etSearch"
+                                android:layout_width="0dp"
+                                android:layout_height="match_parent"
+                                android:layout_weight="1"
+                                android:background="@android:color/transparent"
+                                android:hint="Search courses, quiz..."
+                                android:textColor="#FFFFFF"
+                                android:textColorHint="#B3FFFFFF"
+                                android:paddingStart="12dp"
+                                android:paddingEnd="12dp"
+                                android:textSize="14sp"
+                                android:inputType="text"
+                                android:maxLines="1"
+                                android:autofillHints="none" />
+
+                            <View
+                                android:layout_width="1dp"
+                                android:layout_height="24dp"
+                                android:background="#33FFFFFF"
+                                android:layout_marginHorizontal="8dp" />
+
+                            <ImageView
+                                android:id="@+id/ivOptions"
+                                android:layout_width="22dp"
+                                android:layout_height="22dp"
+                                android:src="@android:drawable/ic_menu_more"
+                                app:tint="#FFFFFF"
+                                android:clickable="true"
+                                android:focusable="true"
+                                android:background="?android:attr/selectableItemBackgroundBorderless"
+                                android:contentDescription="@null" />
+                        </LinearLayout>
+                    </com.google.android.material.card.MaterialCardView>
+                </LinearLayout>
+            </androidx.appcompat.widget.Toolbar>
+        </com.google.android.material.appbar.CollapsingToolbarLayout>
+    </com.google.android.material.appbar.AppBarLayout>
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipToPadding="false"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior">
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <!-- [POIN 5: DEKORASI BACKGROUND SHAPES ABSTRAK] -->
+            <View
+                android:layout_width="200dp"
+                android:layout_height="200dp"
+                android:layout_alignParentStart="true"
+                android:layout_marginTop="100dp"
+                android:layout_marginStart="-100dp"
+                android:background="@drawable/bg_decoration_circle" />
+
+            <View
+                android:layout_width="300dp"
+                android:layout_height="300dp"
+                android:layout_alignParentEnd="true"
+                android:layout_marginTop="400dp"
+                android:layout_marginEnd="-150dp"
+                android:background="@drawable/bg_decoration_circle" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+            <!-- [POIN 6: BANNER UTAMA & TOMBOL START LEARNING] -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardBanner"
+                android:layout_width="match_parent"
+                android:layout_height="180dp"
+                android:layout_marginBottom="24dp"
+                app:cardCornerRadius="28dp"
+                app:cardElevation="8dp">
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="@drawable/header_gradient"
+                    android:clipChildren="false">
+
+                    <!-- Decorative circle for background -->
+                    <View
+                        android:layout_width="140dp"
+                        android:layout_height="140dp"
+                        android:layout_alignParentEnd="true"
+                        android:layout_marginTop="-40dp"
+                        android:layout_marginEnd="-30dp"
+                        android:background="@drawable/header_gradient"
+                        android:alpha="0.3"
+                        app:backgroundTint="#FFFFFF" />
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:layout_centerVertical="true"
+                        android:layout_marginStart="24dp">
+
+                        <com.google.android.material.card.MaterialCardView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            app:cardCornerRadius="8dp"
+                            app:cardElevation="0dp"
+                            app:cardBackgroundColor="#33FFFFFF"
+                            android:layout_marginBottom="8dp">
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="NEW CHALLENGE"
+                                android:textColor="#FFFFFF"
+                                android:textSize="10sp"
+                                android:textStyle="bold"
+                                android:paddingHorizontal="10dp"
+                                android:paddingVertical="4dp"/>
+                        </com.google.android.material.card.MaterialCardView>
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Ready for today's quiz?"
+                            android:textColor="#FFFFFF"
+                            android:textSize="20sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Boost your knowledge now!"
+                            android:textColor="#CCFFFFFF"
+                            android:textSize="13sp"
+                            android:layout_marginTop="4dp"/>
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnStartLearning"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="16dp"
+                            android:text="Start Learning"
+                            android:textAllCaps="false"
+                            android:textColor="#1E3C72"
+                            android:textStyle="bold"
+                            app:backgroundTint="#FFFFFF"
+                            app:cornerRadius="14dp"
+                            app:icon="@android:drawable/ic_media_play"
+                            app:iconTint="#1E3C72"
+                            style="@style/Widget.MaterialComponents.Button.UnelevatedButton"/>
+                    </LinearLayout>
+
+                    <ImageView
+                        android:layout_width="110dp"
+                        android:layout_height="110dp"
+                        android:layout_alignParentEnd="true"
+                        android:layout_centerVertical="true"
+                        android:layout_marginEnd="10dp"
+                        android:src="@drawable/ic_quiz"
+                        android:alpha="0.3"
+                        android:rotation="15"
+                        app:tint="#FFFFFF"
+                        android:contentDescription="@null" />
+                </RelativeLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+
+            <!-- [POIN 7: DASHBOARD STATISTIK DENGAN DIAGRAM LINGKARAN] -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardProgressContainer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="24dp"
+                app:cardCornerRadius="24dp"
+                app:cardElevation="0dp"
+                app:cardBackgroundColor="#E3F2FD">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <TextView
+                        android:id="@+id/tvProgressTitle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="My Progress"
+                        android:textColor="#2C3E50"
+                        android:textSize="18sp"
+                        android:textStyle="bold"
+                        android:layout_marginBottom="12dp"/>
+
+                    <HorizontalScrollView
+                        android:id="@+id/scrollProgress"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:scrollbars="none">
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal">
+
+                            <!-- Score Stats -->
+                            <com.google.android.material.card.MaterialCardView
+                                android:layout_width="120dp"
+                                android:layout_height="wrap_content"
+                                android:layout_margin="8dp"
+                                app:cardCornerRadius="16dp"
+                                app:cardElevation="2dp"
+                                app:cardBackgroundColor="#FFFFFF">
+                                <LinearLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:orientation="vertical"
+                                    android:padding="12dp"
+                                    android:gravity="center">
+                                    <FrameLayout
+                                        android:layout_width="70dp"
+                                        android:layout_height="70dp">
+                                        <com.google.android.material.progressindicator.CircularProgressIndicator
+                                            android:id="@+id/progressScore"
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="wrap_content"
+                                            android:layout_gravity="center"
+                                            app:indicatorSize="64dp"
+                                            app:trackThickness="5dp"
+                                            app:trackColor="#F0F0F0"
+                                            app:indicatorColor="#4285F4"
+                                            android:progress="65"/>
+                                        <TextView
+                                            android:id="@+id/tvTotalScore"
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="wrap_content"
+                                            android:layout_gravity="center"
+                                            android:text="0"
+                                            android:textColor="#2C3E50"
+                                            android:textSize="14sp"
+                                            android:textStyle="bold"/>
+                                    </FrameLayout>
+                                    <TextView
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:text="Total Score"
+                                        android:textColor="#7F8C8D"
+                                        android:textSize="11sp"
+                                        android:layout_marginTop="4dp"/>
+                                </LinearLayout>
+                            </com.google.android.material.card.MaterialCardView>
+
+                            <!-- Courses Stats -->
+                            <com.google.android.material.card.MaterialCardView
+                                android:layout_width="120dp"
+                                android:layout_height="wrap_content"
+                                android:layout_margin="8dp"
+                                app:cardCornerRadius="16dp"
+                                app:cardElevation="2dp"
+                                app:cardBackgroundColor="#FFFFFF">
+                                <LinearLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:orientation="vertical"
+                                    android:padding="12dp"
+                                    android:gravity="center">
+                                    <FrameLayout
+                                        android:layout_width="70dp"
+                                        android:layout_height="70dp">
+                                        <com.google.android.material.progressindicator.CircularProgressIndicator
+                                            android:id="@+id/progressCompleted"
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="wrap_content"
+                                            android:layout_gravity="center"
+                                            app:indicatorSize="64dp"
+                                            app:trackThickness="5dp"
+                                            app:trackColor="#F0F0F0"
+                                            app:indicatorColor="#34A853"
+                                            android:progress="40"/>
+                                        <TextView
+                                            android:id="@+id/tvCompletedCourses"
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="wrap_content"
+                                            android:layout_gravity="center"
+                                            android:text="0"
+                                            android:textColor="#2C3E50"
+                                            android:textSize="14sp"
+                                            android:textStyle="bold"/>
+                                    </FrameLayout>
+                                    <TextView
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:text="Completed"
+                                        android:textColor="#7F8C8D"
+                                        android:textSize="11sp"
+                                        android:layout_marginTop="4dp"/>
+                                </LinearLayout>
+                            </com.google.android.material.card.MaterialCardView>
+
+                            <!-- Ranking Stats -->
+                            <com.google.android.material.card.MaterialCardView
+                                android:layout_width="120dp"
+                                android:layout_height="wrap_content"
+                                android:layout_margin="8dp"
+                                app:cardCornerRadius="16dp"
+                                app:cardElevation="2dp"
+                                app:cardBackgroundColor="#FFFFFF">
+                                <LinearLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:orientation="vertical"
+                                    android:padding="12dp"
+                                    android:gravity="center">
+                                    <FrameLayout
+                                        android:layout_width="70dp"
+                                        android:layout_height="70dp">
+                                        <com.google.android.material.progressindicator.CircularProgressIndicator
+                                            android:id="@+id/progressRanking"
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="wrap_content"
+                                            android:layout_gravity="center"
+                                            app:indicatorSize="64dp"
+                                            app:trackThickness="5dp"
+                                            app:trackColor="#F0F0F0"
+                                            app:indicatorColor="#FBBC05"
+                                            android:progress="90"/>
+                                        <TextView
+                                            android:id="@+id/tvRanking"
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="wrap_content"
+                                            android:layout_gravity="center"
+                                            android:text="-"
+                                            android:textColor="#2C3E50"
+                                            android:textSize="14sp"
+                                            android:textStyle="bold"/>
+                                    </FrameLayout>
+                                    <TextView
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:text="Leaderboard"
+                                        android:textColor="#7F8C8D"
+                                        android:textSize="11sp"
+                                        android:layout_marginTop="4dp"/>
+                                </LinearLayout>
+                            </com.google.android.material.card.MaterialCardView>
+                        </LinearLayout>
+                    </HorizontalScrollView>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- [POIN 8: PANEL UTAMA MENU NAVIGASI MELENGKUNG] -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardMenuContainer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="24dp"
+                app:cardCornerRadius="28dp"
+                app:cardElevation="2dp"
+                app:cardBackgroundColor="#E3F2FD">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Main Menu"
+                        android:textColor="#2C3E50"
+                        android:textSize="18sp"
+                        android:textStyle="bold"
+                        android:layout_marginStart="8dp"
+                        android:layout_marginBottom="12dp"/>
+
+                    <GridLayout
+                        android:id="@+id/gridMenu"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:columnCount="2"
+                        android:alignmentMode="alignMargins"
+                        android:columnOrderPreserved="false">
+
+                    <!-- [POIN 9: STYLE KARTU MENU DENGAN WATERMARK IKON MIRING] -->
+                    <!-- Materi -->
+                    <com.google.android.material.card.MaterialCardView
+                        android:id="@+id/cardMateri"
+                        android:layout_width="0dp"
+                        android:layout_height="140dp"
+                        android:layout_columnWeight="1"
+                        android:layout_margin="8dp"
+                        app:cardCornerRadius="20dp"
+                        app:cardElevation="3dp"
+                        app:cardBackgroundColor="#FFFFFF"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:foreground="?android:attr/selectableItemBackground">
+                        <RelativeLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent">
+                            <ImageView
+                                android:layout_width="100dp"
+                                android:layout_height="100dp"
+                                android:layout_alignParentEnd="true"
+                                android:layout_alignParentBottom="true"
+                                android:layout_marginEnd="-20dp"
+                                android:layout_marginBottom="-20dp"
+                                android:src="@drawable/ic_materi"
+                                android:alpha="0.1"
+                                android:rotation="-15"
+                                app:tint="#34A853"
+                                android:contentDescription="@null" />
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:gravity="center"
+                                android:orientation="vertical"
+                                android:padding="16dp">
+                                <com.google.android.material.card.MaterialCardView
+                                    android:layout_width="64dp"
+                                    android:layout_height="64dp"
+                                    app:cardCornerRadius="32dp"
+                                    app:cardElevation="4dp"
+                                    app:cardBackgroundColor="#FFFFFF">
+                                    <ImageView
+                                        android:layout_width="32dp"
+                                        android:layout_height="32dp"
+                                        android:layout_gravity="center"
+                                        android:src="@drawable/ic_materi"
+                                        app:tint="#34A853"
+                                        android:contentDescription="@null" />
+                                </com.google.android.material.card.MaterialCardView>
+                                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Materi" android:layout_marginTop="12dp" android:textStyle="bold" android:textColor="#2C3E50" android:textSize="15sp"/>
+                                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="PDF, PPT, Word dan Modul" android:textColor="#7F8C8D" android:textSize="10sp" android:layout_marginTop="2dp"/>
+                            </LinearLayout>
+                        </RelativeLayout>
+                    </com.google.android.material.card.MaterialCardView>
+
+                    <!-- Quiz -->
+                    <com.google.android.material.card.MaterialCardView
+                        android:id="@+id/cardQuiz"
+                        android:layout_width="0dp"
+                        android:layout_height="140dp"
+                        android:layout_columnWeight="1"
+                        android:layout_margin="8dp"
+                        app:cardCornerRadius="20dp"
+                        app:cardElevation="3dp"
+                        app:cardBackgroundColor="#FFFFFF"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:foreground="?android:attr/selectableItemBackground">
+                        <RelativeLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent">
+                            <ImageView
+                                android:layout_width="100dp"
+                                android:layout_height="100dp"
+                                android:layout_alignParentEnd="true"
+                                android:layout_alignParentBottom="true"
+                                android:layout_marginEnd="-20dp"
+                                android:layout_marginBottom="-20dp"
+                                android:src="@drawable/ic_quiz"
+                                android:alpha="0.1"
+                                android:rotation="-15"
+                                app:tint="#FBBC05"
+                                android:contentDescription="@null" />
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:gravity="center"
+                                android:orientation="vertical"
+                                android:padding="16dp">
+                                <com.google.android.material.card.MaterialCardView
+                                    android:layout_width="64dp"
+                                    android:layout_height="64dp"
+                                    app:cardCornerRadius="32dp"
+                                    app:cardElevation="4dp"
+                                    app:cardBackgroundColor="#FFFFFF">
+                                    <ImageView
+                                        android:layout_width="32dp"
+                                        android:layout_height="32dp"
+                                        android:layout_gravity="center"
+                                        android:src="@drawable/ic_quiz"
+                                        app:tint="#FBBC05"
+                                        android:contentDescription="@null" />
+                                </com.google.android.material.card.MaterialCardView>
+                                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Quiz" android:layout_marginTop="12dp" android:textStyle="bold" android:textColor="#2C3E50" android:textSize="15sp"/>
+                                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Ujian Online dan Nilai Otomatis" android:textColor="#7F8C8D" android:textSize="10sp" android:layout_marginTop="2dp"/>
+                            </LinearLayout>
+                        </RelativeLayout>
+                    </com.google.android.material.card.MaterialCardView>
+
+                    <!-- Video -->
+                    <com.google.android.material.card.MaterialCardView
+                        android:id="@+id/cardVideo"
+                        android:layout_width="0dp"
+                        android:layout_height="140dp"
+                        android:layout_columnWeight="1"
+                        android:layout_margin="8dp"
+                        app:cardCornerRadius="20dp"
+                        app:cardElevation="3dp"
+                        app:cardBackgroundColor="#FFFFFF"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:foreground="?android:attr/selectableItemBackground">
+                        <RelativeLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent">
+                            <ImageView
+                                android:layout_width="100dp"
+                                android:layout_height="100dp"
+                                android:layout_alignParentEnd="true"
+                                android:layout_alignParentBottom="true"
+                                android:layout_marginEnd="-20dp"
+                                android:layout_marginBottom="-20dp"
+                                android:src="@drawable/ic_video"
+                                android:alpha="0.1"
+                                android:rotation="-15"
+                                app:tint="#EA4335"
+                                android:contentDescription="@null" />
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:gravity="center"
+                                android:orientation="vertical"
+                                android:padding="16dp">
+                                <com.google.android.material.card.MaterialCardView
+                                    android:layout_width="64dp"
+                                    android:layout_height="64dp"
+                                    app:cardCornerRadius="32dp"
+                                    app:cardElevation="4dp"
+                                    app:cardBackgroundColor="#FFFFFF">
+                                    <ImageView
+                                        android:layout_width="32dp"
+                                        android:layout_height="32dp"
+                                        android:layout_gravity="center"
+                                        android:src="@drawable/ic_video"
+                                        app:tint="#EA4335"
+                                        android:contentDescription="@null" />
+                                </com.google.android.material.card.MaterialCardView>
+                                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Video" android:layout_marginTop="12dp" android:textStyle="bold" android:textColor="#2C3E50" android:textSize="15sp"/>
+                                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="YouTube dan Streaming Belajar" android:textColor="#7F8C8D" android:textSize="10sp" android:layout_marginTop="2dp"/>
+                            </LinearLayout>
+                        </RelativeLayout>
+                    </com.google.android.material.card.MaterialCardView>
+
+                    <!-- Nilai -->
+                    <com.google.android.material.card.MaterialCardView
+                        android:id="@+id/cardNilai"
+                        android:layout_width="0dp"
+                        android:layout_height="140dp"
+                        android:layout_columnWeight="1"
+                        android:layout_margin="8dp"
+                        app:cardCornerRadius="20dp"
+                        app:cardElevation="3dp"
+                        app:cardBackgroundColor="#FFFFFF"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:foreground="?android:attr/selectableItemBackground">
+                        <RelativeLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent">
+                            <ImageView
+                                android:layout_width="100dp"
+                                android:layout_height="100dp"
+                                android:layout_alignParentEnd="true"
+                                android:layout_alignParentBottom="true"
+                                android:layout_marginEnd="-20dp"
+                                android:layout_marginBottom="-20dp"
+                                android:src="@drawable/ic_nilai"
+                                android:alpha="0.1"
+                                android:rotation="-15"
+                                app:tint="#4285F4"
+                                android:contentDescription="@null" />
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:gravity="center"
+                                android:orientation="vertical"
+                                android:padding="16dp">
+                                <com.google.android.material.card.MaterialCardView
+                                    android:layout_width="64dp"
+                                    android:layout_height="64dp"
+                                    app:cardCornerRadius="32dp"
+                                    app:cardElevation="4dp"
+                                    app:cardBackgroundColor="#FFFFFF">
+                                    <ImageView
+                                        android:layout_width="32dp"
+                                        android:layout_height="32dp"
+                                        android:layout_gravity="center"
+                                        android:src="@drawable/ic_nilai"
+                                        app:tint="#4285F4"
+                                        android:contentDescription="@null" />
+                                </com.google.android.material.card.MaterialCardView>
+                                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Nilai" android:layout_marginTop="12dp" android:textStyle="bold" android:textColor="#2C3E50" android:textSize="15sp"/>
+                                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Quiz, UTS, UAS dan Grade" android:textColor="#7F8C8D" android:textSize="10sp" android:layout_marginTop="2dp"/>
+                            </LinearLayout>
+                        </RelativeLayout>
+                    </com.google.android.material.card.MaterialCardView>
+
+                    <!-- Forum -->
+                    <com.google.android.material.card.MaterialCardView
+                        android:id="@+id/cardForum"
+                        android:layout_width="0dp"
+                        android:layout_height="140dp"
+                        android:layout_columnWeight="1"
+                        android:layout_margin="8dp"
+                        app:cardCornerRadius="20dp"
+                        app:cardElevation="3dp"
+                        app:cardBackgroundColor="#FFFFFF"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:foreground="?android:attr/selectableItemBackground">
+                        <RelativeLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent">
+                            <ImageView
+                                android:layout_width="100dp"
+                                android:layout_height="100dp"
+                                android:layout_alignParentEnd="true"
+                                android:layout_alignParentBottom="true"
+                                android:layout_marginEnd="-20dp"
+                                android:layout_marginBottom="-20dp"
+                                android:src="@drawable/ic_forum"
+                                android:alpha="0.1"
+                                android:rotation="-15"
+                                app:tint="#9B59B6"
+                                android:contentDescription="@null" />
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:gravity="center"
+                                android:orientation="vertical"
+                                android:padding="16dp">
+                                <com.google.android.material.card.MaterialCardView
+                                    android:layout_width="64dp"
+                                    android:layout_height="64dp"
+                                    app:cardCornerRadius="32dp"
+                                    app:cardElevation="4dp"
+                                    app:cardBackgroundColor="#FFFFFF">
+                                    <ImageView
+                                        android:layout_width="32dp"
+                                        android:layout_height="32dp"
+                                        android:layout_gravity="center"
+                                        android:src="@drawable/ic_forum"
+                                        app:tint="#9B59B6"
+                                        android:contentDescription="@null" />
+                                </com.google.android.material.card.MaterialCardView>
+                                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Forum" android:layout_marginTop="12dp" android:textStyle="bold" android:textColor="#2C3E50" android:textSize="15sp"/>
+                                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Tanya Jawab dan Diskusi" android:textColor="#7F8C8D" android:textSize="10sp" android:layout_marginTop="2dp"/>
+                            </LinearLayout>
+                        </RelativeLayout>
+                    </com.google.android.material.card.MaterialCardView>
+
+                    <!-- Sertifikat -->
+                    <com.google.android.material.card.MaterialCardView
+                        android:id="@+id/cardSertifikat"
+                        android:layout_width="0dp"
+                        android:layout_height="140dp"
+                        android:layout_columnWeight="1"
+                        android:layout_margin="8dp"
+                        app:cardCornerRadius="20dp"
+                        app:cardElevation="3dp"
+                        app:cardBackgroundColor="#FFFFFF"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:foreground="?android:attr/selectableItemBackground">
+                        <RelativeLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent">
+                            <ImageView
+                                android:layout_width="100dp"
+                                android:layout_height="100dp"
+                                android:layout_alignParentEnd="true"
+                                android:layout_alignParentBottom="true"
+                                android:layout_marginEnd="-20dp"
+                                android:layout_marginBottom="-20dp"
+                                android:src="@drawable/ic_sertifikat"
+                                android:alpha="0.1"
+                                android:rotation="-15"
+                                app:tint="#27AE60"
+                                android:contentDescription="@null" />
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:gravity="center"
+                                android:orientation="vertical"
+                                android:padding="16dp">
+                                <com.google.android.material.card.MaterialCardView
+                                    android:layout_width="64dp"
+                                    android:layout_height="64dp"
+                                    app:cardCornerRadius="32dp"
+                                    app:cardElevation="4dp"
+                                    app:cardBackgroundColor="#FFFFFF">
+                                    <ImageView
+                                        android:layout_width="32dp"
+                                        android:layout_height="32dp"
+                                        android:layout_gravity="center"
+                                        android:src="@drawable/ic_sertifikat"
+                                        app:tint="#27AE60"
+                                        android:contentDescription="@null" />
+                                </com.google.android.material.card.MaterialCardView>
+                                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Sertifikat" android:layout_marginTop="12dp" android:textStyle="bold" android:textColor="#2C3E50" android:textSize="15sp"/>
+                                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Unduh PDF dan Verifikasi QR" android:textColor="#7F8C8D" android:textSize="10sp" android:layout_marginTop="2dp"/>
+                            </LinearLayout>
+                        </RelativeLayout>
+                    </com.google.android.material.card.MaterialCardView>
+
+                    <!-- Notifikasi -->
+                    <com.google.android.material.card.MaterialCardView
+                        android:id="@+id/cardNotif"
+                        android:layout_width="0dp"
+                        android:layout_height="140dp"
+                        android:layout_columnWeight="1"
+                        android:layout_margin="8dp"
+                        app:cardCornerRadius="20dp"
+                        app:cardElevation="3dp"
+                        app:cardBackgroundColor="#FFFFFF"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:foreground="?android:attr/selectableItemBackground">
+                        <RelativeLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent">
+                            <ImageView
+                                android:layout_width="100dp"
+                                android:layout_height="100dp"
+                                android:layout_alignParentEnd="true"
+                                android:layout_alignParentBottom="true"
+                                android:layout_marginEnd="-20dp"
+                                android:layout_marginBottom="-20dp"
+                                android:src="@drawable/ic_notif"
+                                android:alpha="0.1"
+                                android:rotation="-15"
+                                app:tint="#E74C3C"
+                                android:contentDescription="@null" />
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:gravity="center"
+                                android:orientation="vertical"
+                                android:padding="16dp">
+                                <com.google.android.material.card.MaterialCardView
+                                    android:layout_width="64dp"
+                                    android:layout_height="64dp"
+                                    app:cardCornerRadius="32dp"
+                                    app:cardElevation="4dp"
+                                    app:cardBackgroundColor="#FFFFFF">
+                                    <ImageView
+                                        android:layout_width="32dp"
+                                        android:layout_height="32dp"
+                                        android:layout_gravity="center"
+                                        android:src="@drawable/ic_notif"
+                                        app:tint="#E74C3C"
+                                        android:contentDescription="@null" />
+                                </com.google.android.material.card.MaterialCardView>
+                                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Notifikasi" android:layout_marginTop="12dp" android:textStyle="bold" android:textColor="#2C3E50" android:textSize="15sp"/>
+                                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Update Tugas dan Pengumuman" android:textColor="#7F8C8D" android:textSize="10sp" android:layout_marginTop="2dp"/>
+                            </LinearLayout>
+                        </RelativeLayout>
+                    </com.google.android.material.card.MaterialCardView>
+
+                </GridLayout>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+        </LinearLayout>
+        </RelativeLayout>
+    </androidx.core.widget.NestedScrollView>
+</androidx.coordinatorlayout.widget.CoordinatorLayout>
